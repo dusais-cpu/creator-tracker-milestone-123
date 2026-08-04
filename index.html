@@ -1,0 +1,825 @@
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+.gt-root {
+  --bg: #f7f8fb;
+  --bg-grid: #ecf0f6;
+  --surface: #ffffff;
+  --surface-2: #f1f3f9;
+  --border: #e2e5ef;
+  --border-soft: #edeff5;
+  --text: #1a1f2e;
+  --text-muted: #5b6478;
+  --text-dim: #7c8398;
+  --pink: #d6436b;
+  --pink-soft: rgba(214, 67, 107, 0.12);
+  --pink-glow: rgba(214, 67, 107, 0.32);
+  --teal: #0f9488;
+  --teal-soft: rgba(15, 148, 136, 0.12);
+  --amber: #b8790f;
+
+  font-family: 'Inter', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  padding: 28px 20px 48px;
+  border-radius: 16px;
+  max-width: 1180px;
+  margin: 0 auto;
+  border: 1px solid var(--border);
+  box-shadow: 0 4px 20px rgba(16, 24, 40, 0.06);
+  background-image:
+    linear-gradient(var(--bg-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--bg-grid) 1px, transparent 1px);
+  background-size: 34px 34px;
+  background-position: -1px -1px;
+  position: relative;
+}
+
+.gt-root *, .gt-root *::before, .gt-root *::after { box-sizing: border-box; }
+
+.gt-root h1, .gt-root h2 { font-family: 'Space Grotesk', sans-serif; margin: 0; letter-spacing: -0.01em; }
+
+.gt-root button { font-family: 'Space Grotesk', sans-serif; cursor: pointer; }
+
+.gt-root :focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+
+.gt-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 22px;
+}
+
+.gt-brand { display: flex; align-items: flex-start; gap: 12px; }
+
+.gt-brand-mark {
+  width: 38px; height: 38px; border-radius: 10px;
+  background: linear-gradient(135deg, var(--pink), #b7477a);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px; flex-shrink: 0; box-shadow: 0 0 22px var(--pink-glow);
+  color: #fff;
+}
+
+.gt-brand h1 { font-size: 21px; font-weight: 700; }
+.gt-tagline { margin: 3px 0 0; font-size: 12.5px; color: var(--text-muted); }
+
+.gt-status {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 12px; color: var(--text-muted);
+  background: var(--surface); border: 1px solid var(--border);
+  padding: 8px 12px; border-radius: 20px; font-family: 'JetBrains Mono', monospace;
+}
+
+.gt-pulse-dot {
+  width: 8px; height: 8px; border-radius: 50%; background: var(--teal);
+  box-shadow: 0 0 0 0 rgba(15,148,136,0.6);
+  animation: gt-pulse 2s infinite;
+  flex-shrink: 0;
+}
+.gt-pulse-dot.scanning { background: var(--pink); animation-duration: 0.6s; box-shadow: 0 0 0 0 var(--pink-glow); }
+
+@keyframes gt-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(15,148,136,0.55); }
+  70% { box-shadow: 0 0 0 7px rgba(15,148,136,0); }
+  100% { box-shadow: 0 0 0 0 rgba(15,148,136,0); }
+}
+
+.gt-controls {
+  display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 12px; padding: 12px 14px; margin-bottom: 8px;
+}
+
+.gt-cadence { display: flex; background: var(--surface-2); border-radius: 9px; padding: 3px; gap: 2px; }
+
+.gt-cadence-btn {
+  border: none; background: transparent; color: var(--text-muted);
+  font-size: 12.5px; font-weight: 600; padding: 7px 14px; border-radius: 7px;
+  transition: background 0.15s, color 0.15s;
+}
+.gt-cadence-btn.active { background: var(--pink); color: #fff; }
+.gt-cadence-btn:not(.active):hover { color: var(--text); }
+
+.gt-run-btn {
+  border: none; background: var(--teal); color: #ffffff;
+  font-size: 13px; font-weight: 700; padding: 10px 18px; border-radius: 8px;
+  transition: transform 0.12s, opacity 0.15s;
+}
+.gt-run-btn:hover:not(:disabled) { transform: translateY(-1px); }
+.gt-run-btn:disabled { opacity: 0.6; cursor: default; }
+
+.gt-auto-wrap { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--text-muted); cursor: pointer; user-select: none; }
+.gt-toggle { position: relative; display: inline-flex; align-items: center; }
+.gt-toggle input { position: absolute; opacity: 0; width: 34px; height: 19px; margin: 0; cursor: pointer; }
+.gt-toggle-track { width: 34px; height: 19px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 20px; transition: background 0.2s, border-color 0.2s; position: relative; }
+.gt-toggle-thumb { position: absolute; top: 2px; left: 2px; width: 13px; height: 13px; border-radius: 50%; background: var(--text-dim); transition: transform 0.2s, background 0.2s; }
+.gt-toggle input:checked + .gt-toggle-track { background: var(--teal-soft); border-color: var(--teal); }
+.gt-toggle input:checked + .gt-toggle-track .gt-toggle-thumb { transform: translateX(15px); background: var(--teal); }
+.gt-toggle input:focus-visible + .gt-toggle-track { outline: 2px solid var(--teal); outline-offset: 2px; }
+
+.gt-sim-date { margin-left: auto; font-size: 12px; color: var(--text-muted); font-family: 'JetBrains Mono', monospace; }
+.gt-sim-date b { color: var(--text); font-weight: 600; }
+
+.gt-demo-note {
+  font-size: 11.5px; color: var(--text-dim); margin: 8px 2px 16px; line-height: 1.5;
+}
+
+.gt-schedule-bar {
+  display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+  padding: 10px 14px; margin-bottom: 22px; font-size: 12px; color: var(--text-muted);
+}
+.gt-schedule-next { font-family: 'JetBrains Mono', monospace; color: var(--text-dim); }
+.gt-preview-btn {
+  border: 1px solid var(--border); background: var(--surface-2); color: var(--text-muted);
+  font-size: 11.5px; font-weight: 600; padding: 6px 12px; border-radius: 7px;
+  font-family: 'Space Grotesk', sans-serif; cursor: pointer; transition: color 0.15s, border-color 0.15s;
+  margin-left: auto;
+}
+.gt-preview-btn:hover:not(:disabled) { color: var(--text); border-color: var(--teal); }
+.gt-preview-btn:disabled { opacity: 0.5; cursor: default; }
+
+.gt-stats {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 24px;
+}
+.gt-stat {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+  padding: 14px 14px 12px;
+}
+.gt-stat-num {
+  display: block; font-family: 'JetBrains Mono', monospace; font-size: 22px; font-weight: 600;
+}
+.gt-stat-label { font-size: 11px; color: var(--text-muted); }
+
+.gt-panels {
+  display: grid; grid-template-columns: 1.15fr 1fr; gap: 16px; margin-bottom: 20px;
+}
+
+.gt-panel, .gt-log-panel {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+  padding: 16px 16px 10px; overflow: hidden;
+}
+
+.gt-panel-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px; }
+.gt-panel-head h2 { font-size: 14.5px; font-weight: 600; }
+.gt-panel-sub { font-size: 11px; color: var(--text-dim); margin: 0 0 12px; }
+
+.gt-badge {
+  font-size: 10.5px; font-weight: 600; padding: 4px 9px; border-radius: 20px;
+  font-family: 'JetBrains Mono', monospace; letter-spacing: 0.02em; white-space: nowrap;
+}
+.gt-badge.pink { background: var(--pink-soft); color: var(--pink); }
+.gt-badge.teal { background: var(--teal-soft); color: var(--teal); }
+
+.gt-table-wrap { overflow-x: auto; }
+.gt-root table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+.gt-root th {
+  text-align: left; font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.04em;
+  color: var(--text-dim); font-weight: 600; padding: 0 10px 8px; white-space: nowrap;
+}
+.gt-root td { padding: 9px 10px; border-top: 1px solid var(--border-soft); vertical-align: middle; }
+.gt-root tr:last-child td { border-bottom: none; }
+
+.gt-creator-name { font-weight: 600; }
+.gt-creator-niche { font-size: 10.5px; color: var(--text-dim); margin-top: 2px; }
+.gt-mono { font-family: 'JetBrains Mono', monospace; color: var(--text-muted); font-size: 11.5px; }
+.gt-uid { display: inline-block; max-width: 120px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; vertical-align: bottom; }
+.gt-followers { font-family: 'JetBrains Mono', monospace; font-weight: 600; font-variant-numeric: tabular-nums; transition: color 0.3s; }
+
+.gt-row { position: relative; opacity: 1; transform: translateY(0); transition: opacity 0.35s ease, transform 0.35s ease, background 0.3s ease; }
+.gt-row.entering-watch { opacity: 0; transform: translateY(-6px); }
+.gt-row.leaving { opacity: 0; transform: translateX(6px) scale(0.98); }
+.gt-row.crossing { background: var(--pink-soft); }
+.gt-row.crossing .gt-followers { color: var(--pink); }
+.gt-row.crossing::after {
+  content: ''; position: absolute; left: -6px; top: 50%; width: 10px; height: 10px;
+  margin-top: -5px; border-radius: 50%; background: var(--pink);
+  animation: gt-ping 0.7s ease-out 2;
+}
+@keyframes gt-ping {
+  0% { box-shadow: 0 0 0 0 var(--pink-glow); opacity: 1; }
+  100% { box-shadow: 0 0 0 16px rgba(240,96,138,0); opacity: 0.4; }
+}
+
+.gt-log-row { transition: opacity 0.4s ease, transform 0.4s ease, background 0.9s ease; }
+.gt-log-row.entering { opacity: 0; transform: translateY(-8px); background: var(--pink-soft); }
+
+.gt-empty-state {
+  text-align: center; color: var(--text-dim); font-size: 12.5px; padding: 20px 0 16px;
+}
+
+.gt-log-check, #gtSelectAllLog { width: 14px; height: 14px; accent-color: var(--teal); cursor: pointer; }
+
+.gt-log-actions {
+  display: flex; align-items: center; gap: 12px; margin-top: 4px; padding: 10px 0 4px;
+  font-size: 12px; color: var(--text-muted);
+}
+.gt-log-actions #gtGenerateBtn { margin-left: auto; background: var(--pink); color: #fff; border-color: var(--pink); }
+.gt-log-actions #gtGenerateBtn:hover:not(:disabled) { color: #fff; }
+.gt-log-actions .select-crm { border-color: var(--pink); color: var(--pink); }
+.gt-log-actions .select-crm:hover { background: var(--pink-soft); }
+.gt-log-actions .select-disc { border-color: var(--teal); color: var(--teal); }
+.gt-log-actions .select-disc:hover { background: var(--teal-soft); }
+
+.gt-poster {
+  border-radius: 14px; padding: 20px; margin-top: 16px; position: relative; overflow: hidden;
+  border: 1px solid var(--border);
+}
+.gt-poster.pink { background: linear-gradient(160deg, #fce6ec, #ffffff 65%); }
+.gt-poster.teal { background: linear-gradient(160deg, #dff5f1, #ffffff 65%); }
+.gt-poster-title { font-family: 'Space Grotesk', sans-serif; font-size: 16px; font-weight: 700; line-height: 1.35; max-width: 640px; }
+.gt-poster-sub { font-size: 11.5px; color: var(--text-muted); margin-top: 5px; font-family: 'JetBrains Mono', monospace; }
+.gt-poster-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 12px; margin-top: 18px; }
+.gt-poster-card {
+  background: #ffffff; border: 1px solid var(--border); border-radius: 10px;
+  padding: 14px 10px; text-align: center; box-shadow: 0 1px 3px rgba(16,24,40,0.05);
+}
+.gt-avatar {
+  width: 48px; height: 48px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  font-weight: 700; font-size: 15px; margin: 0 auto 9px; color: #fff; font-family: 'Space Grotesk', sans-serif;
+}
+.gt-poster-name { font-weight: 600; font-size: 12.5px; }
+.gt-poster-followers { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--text-muted); margin-top: 3px; }
+.gt-poster-link { display: inline-block; margin-top: 7px; font-size: 10.5px; color: var(--teal); text-decoration: none; }
+.gt-poster-link:hover { text-decoration: underline; }
+.gt-poster-actions { display: flex; justify-content: flex-end; margin-top: 16px; }
+.gt-poster-actions button { background: rgba(0,0,0,0.03); border-color: rgba(0,0,0,0.15); color: var(--text); }
+.gt-poster-actions button:hover:not(:disabled) { border-color: var(--teal); }
+
+@media (prefers-reduced-motion: reduce) {
+  .gt-root *, .gt-root *::before, .gt-root *::after { animation: none !important; transition: none !important; }
+}
+
+@media (max-width: 760px) {
+  .gt-panels { grid-template-columns: 1fr; }
+  .gt-stats { grid-template-columns: repeat(2, 1fr); }
+  .gt-sim-date { margin-left: 0; }
+}
+</style>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+<div class="gt-root">
+  <div class="gt-topbar">
+    <div class="gt-brand">
+      <div class="gt-brand-mark">◍</div>
+      <div>
+        <h1>Growth Tracker</h1>
+        <p class="gt-tagline">Follower milestone monitor — CRM creators &amp; open discovery</p>
+      </div>
+    </div>
+    <div class="gt-status">
+      <span class="gt-pulse-dot" id="gtPulse"></span>
+      <span id="gtStatusText">Idle — no scans run yet</span>
+    </div>
+  </div>
+
+  <div class="gt-controls">
+    <div class="gt-cadence" role="tablist" aria-label="Scan cadence">
+      <button class="gt-cadence-btn active" data-cadence="daily">Daily</button>
+      <button class="gt-cadence-btn" data-cadence="weekly">Weekly</button>
+      <button class="gt-cadence-btn" data-cadence="monthly">Monthly</button>
+    </div>
+    <button class="gt-run-btn" id="gtRunBtn">Run scan</button>
+    <label class="gt-auto-wrap">
+      <span class="gt-toggle">
+        <input type="checkbox" id="gtAutoToggle" aria-label="Auto-run scans" />
+        <span class="gt-toggle-track"><span class="gt-toggle-thumb"></span></span>
+      </span>
+      Auto-run
+    </label>
+    <div class="gt-sim-date">Tracker date: <b id="gtSimDate">Jul 27, 2026</b></div>
+  </div>
+  <p class="gt-demo-note">Demo mode — follower counts grow on a simulated schedule so you can see the detection logic behave. Watchlists only surface creators near a threshold, and the log only shows confirmed crossings — so this stays readable even if the real CRM has millions of rows behind it.</p>
+
+  <div class="gt-schedule-bar">
+    <label class="gt-auto-wrap">
+      <span class="gt-toggle">
+        <input type="checkbox" id="gtScheduleToggle" aria-label="Run automatically every day at 10 AM" />
+        <span class="gt-toggle-track"><span class="gt-toggle-thumb"></span></span>
+      </span>
+      Run automatically every day at 10:00 AM
+    </label>
+    <span class="gt-schedule-next" id="gtScheduleNext">Off</span>
+    <button class="gt-preview-btn" id="gtPreviewBtn">Preview 10 AM run now</button>
+  </div>
+  <p class="gt-demo-note" style="margin-top:-14px;">This schedule checks the real clock and fires once the hour hits 10:00 AM — but only while this tab stays open. A production version would run this on a server-side cron job instead, so it fires reliably even with no one watching. Use "Preview" to see what the 10 AM run looks like without waiting.</p>
+
+  <div class="gt-stats">
+    <div class="gt-stat"><span class="gt-stat-num" id="gtStatCrm">10</span><span class="gt-stat-label">CRM tracked</span></div>
+    <div class="gt-stat"><span class="gt-stat-num" id="gtStatDisc">8</span><span class="gt-stat-label">Discovery watching</span></div>
+    <div class="gt-stat"><span class="gt-stat-num" id="gtStatNew">0</span><span class="gt-stat-label">Milestones this scan</span></div>
+    <div class="gt-stat"><span class="gt-stat-num" id="gtStatTotal">0</span><span class="gt-stat-label">Total milestones</span></div>
+  </div>
+
+  <div class="gt-panels">
+    <div class="gt-panel">
+      <div class="gt-panel-head">
+        <h2>CRM watchlist</h2>
+        <span class="gt-badge pink">20K threshold</span>
+      </div>
+      <p class="gt-panel-sub">Only showing creators at 19,500+ followers — not yet at 20K</p>
+      <div class="gt-table-wrap">
+        <table>
+          <thead><tr><th>Creator</th><th>Manager</th><th>UID</th><th>Followers</th></tr></thead>
+          <tbody id="gtCrmBody"></tbody>
+        </table>
+      </div>
+      <div class="gt-empty-state" id="gtCrmEmpty">No CRM creators currently within range of 20K.</div>
+    </div>
+    <div class="gt-panel">
+      <div class="gt-panel-head">
+        <h2>Discovery watchlist</h2>
+        <span class="gt-badge teal">200K threshold</span>
+      </div>
+      <p class="gt-panel-sub">Only showing creators at 199,000+ followers — not yet at 200K</p>
+      <div class="gt-table-wrap">
+        <table>
+          <thead><tr><th>Creator</th><th>Followers</th></tr></thead>
+          <tbody id="gtDiscBody"></tbody>
+        </table>
+      </div>
+      <div class="gt-empty-state" id="gtDiscEmpty">No discovery creators currently within range of 200K.</div>
+    </div>
+  </div>
+
+  <div class="gt-log-panel">
+    <div class="gt-panel-head">
+      <h2>Milestone log</h2>
+      <span class="gt-badge" style="background:var(--surface-2); color:var(--text-muted);" id="gtLogCount">0 entries</span>
+    </div>
+    <p class="gt-panel-sub">Only creators who have newly reached 20K (CRM) or 200K (discovery)</p>
+    <div class="gt-table-wrap">
+      <table>
+        <thead><tr><th><input type="checkbox" id="gtSelectAllLog" aria-label="Select all" /></th><th>Type</th><th>Creator</th><th>Manager</th><th>Followers at crossing</th><th>Date reached</th></tr></thead>
+        <tbody id="gtLogBody"></tbody>
+      </table>
+    </div>
+    <div class="gt-empty-state" id="gtLogEmpty">No milestones yet. Run a scan to start tracking.</div>
+    <div class="gt-log-actions">
+      <span id="gtSelectedCount">0 selected</span>
+      <button class="gt-preview-btn select-crm" id="gtSelectCrmBtn">Select all CRM</button>
+      <button class="gt-preview-btn select-disc" id="gtSelectDiscBtn">Select all Discovery</button>
+      <button class="gt-preview-btn" id="gtGenerateBtn" disabled>Generate poster</button>
+    </div>
+    <div id="gtPosterArea"></div>
+  </div>
+</div>
+
+<script>
+(function() {
+  const root = document.currentScript.previousElementSibling;
+
+  const CADENCE_DAYS = { daily: 1, weekly: 7, monthly: 30 };
+  const MOMENTUM_RANGE = { low: [30, 90], med: [150, 350], high: [400, 900] };
+  const DISC_MOMENTUM_RANGE = { low: [250, 700], med: [900, 2200], high: [2500, 6000] };
+  const CRM_THRESHOLD = 20000, CRM_BAND = 19500;
+  const DISC_THRESHOLD = 200000, DISC_BAND = 199000;
+
+  let cadence = 'daily';
+  let simDate = new Date(2026, 6, 27); // Jul 27, 2026
+  let totalMilestones = 0;
+  let scanning = false;
+  let autoMode = false;
+  let autoTimer = null;
+  const rowRegistry = {};
+  const logEntries = [];
+  const selectedLogIds = new Set();
+
+  const crmCreators = [
+    { name: 'JustWhispy', niche: 'ACG · Fan Animation', manager: 'Daria', uid: '3707035986168159', followers: 19610, momentum: 'high' },
+    { name: 'Mira Voss', niche: 'ACG · Cosplay', manager: 'Dina', uid: '3707051122334455', followers: 17050, momentum: 'med' },
+    { name: 'Kaelen Frost', niche: 'Donghua · Fandub', manager: 'Daulet', uid: '3707062233445566', followers: 12300, momentum: 'med' },
+    { name: 'Sable & Thread', niche: 'Historical Costuming', manager: 'Aisha', uid: '3707073344556677', followers: 9800, momentum: 'low' },
+    { name: 'Junko Draws', niche: 'ACG · Fan Art', manager: 'Daria', uid: '3707084455667788', followers: 15600, momentum: 'high' },
+    { name: 'Northlight Cosplay', niche: 'ACG · Cosplay', manager: 'Dina', uid: '3707095566778899', followers: 8200, momentum: 'low' },
+    { name: 'Ryo no Atelier', niche: 'Craft · Handmade', manager: 'Daulet', uid: '3707106677889900', followers: 19750, momentum: 'high' },
+    { name: 'Vantablack Anime', niche: 'ACG · Virtual UP', manager: 'Aisha', uid: '3707117788990011', followers: 11400, momentum: 'med' },
+    { name: 'Eldra Echo', niche: 'ACG · Virtual UP', manager: 'Daria', uid: '3707128899001122', followers: 6500, momentum: 'low' },
+    { name: 'Hollow Moon Fandub', niche: 'Donghua · Fandub', manager: 'Dina', uid: '3707139900112233', followers: 14200, momentum: 'med' },
+  ].map((c, i) => ({ ...c, id: 'crm-' + i, threshold: CRM_THRESHOLD, band: CRM_BAND, type: 'CRM' }));
+
+  const discCreators = [
+    { name: 'PixelRonin', niche: 'Games · Sandbox', handle: '@PixelRonin', followers: 199300, momentum: 'high' },
+    { name: 'CosplayByYuki', niche: 'ACG · Cosplay', handle: '@CosplayByYuki', followers: 182400, momentum: 'med' },
+    { name: 'DonghuaDive', niche: 'Donghua · Commentary', handle: '@DonghuaDive', followers: 165000, momentum: 'med' },
+    { name: 'ThreadAndBlade', niche: 'Historical Costuming', handle: '@ThreadAndBlade', followers: 140200, momentum: 'low' },
+    { name: 'InkStreamArt', niche: 'ACG · Fan Art', handle: '@InkStreamArt', followers: 199150, momentum: 'high' },
+    { name: 'ForgeAndFrame', niche: 'Craft · Handmade', handle: '@ForgeAndFrame', followers: 128900, momentum: 'low' },
+    { name: 'Wren & Watercolor', niche: 'ACG · Fan Art', handle: '@WrenAndWatercolor', followers: 175600, momentum: 'med' },
+    { name: 'Obsidian Ronin', niche: 'ACG · Virtual UP', handle: '@ObsidianRonin', followers: 150300, momentum: 'low' },
+  ].map((c, i) => ({ ...c, id: 'disc-' + i, threshold: DISC_THRESHOLD, band: DISC_BAND, type: 'Discovery' }));
+
+  const seedLogEntries = [
+    { id: 'seed-crm-0', type: 'CRM', name: 'Sundown Cosplay', niche: 'ACG · Cosplay', manager: 'Daulet', uid: '3707150011223344', followers: 20140, crossedDate: new Date(2026, 6, 24) },
+    { id: 'seed-disc-0', type: 'Discovery', name: 'NeonBrush Art', niche: 'ACG · Fan Art', handle: '@NeonBrushArt', followers: 201200, crossedDate: new Date(2026, 6, 22) },
+    { id: 'seed-disc-1', type: 'Discovery', name: 'Lantern & Ledger', niche: 'Donghua · Commentary', handle: '@LanternAndLedger', followers: 204500, crossedDate: new Date(2026, 6, 20) },
+    { id: 'seed-crm-1', type: 'CRM', name: 'Velvet Ronin', niche: 'ACG · Virtual UP', manager: 'Dina', uid: '3707160022334455', followers: 21830, crossedDate: new Date(2026, 6, 19) },
+    { id: 'seed-disc-2', type: 'Discovery', name: 'Frostbound Art', niche: 'ACG · Fan Art', handle: '@FrostboundArt', followers: 208900, crossedDate: new Date(2026, 6, 18) },
+    { id: 'seed-crm-2', type: 'CRM', name: 'Paperlantern Studio', niche: 'ACG · Fan Animation', manager: 'Aisha', uid: '3707171133445566', followers: 20560, crossedDate: new Date(2026, 6, 17) },
+    { id: 'seed-disc-3', type: 'Discovery', name: 'Roninwatch', niche: 'ACG · Virtual UP', handle: '@Roninwatch', followers: 202100, crossedDate: new Date(2026, 6, 15) },
+    { id: 'seed-crm-3', type: 'CRM', name: 'Cobalt Thread', niche: 'Historical Costuming', manager: 'Daria', uid: '3707182244556677', followers: 22910, crossedDate: new Date(2026, 6, 14) },
+    { id: 'seed-disc-4', type: 'Discovery', name: 'Stitched Century', niche: 'Historical Costuming', handle: '@StitchedCentury', followers: 211300, crossedDate: new Date(2026, 6, 12) },
+    { id: 'seed-crm-4', type: 'CRM', name: 'Ashfall Cosplay', niche: 'ACG · Cosplay', manager: 'Daulet', uid: '3707193355667788', followers: 20080, crossedDate: new Date(2026, 6, 10) },
+    { id: 'seed-disc-5', type: 'Discovery', name: 'Handmade Horizon', niche: 'Craft · Handmade', handle: '@HandmadeHorizon', followers: 206700, crossedDate: new Date(2026, 6, 8) },
+    { id: 'seed-crm-5', type: 'CRM', name: 'Quiet Loom Crafts', niche: 'Craft · Handmade', manager: 'Dina', uid: '3707204466778899', followers: 23440, crossedDate: new Date(2026, 6, 6) },
+  ];
+
+  const crmBody = root.querySelector('#gtCrmBody');
+  const discBody = root.querySelector('#gtDiscBody');
+  const crmEmpty = root.querySelector('#gtCrmEmpty');
+  const discEmpty = root.querySelector('#gtDiscEmpty');
+  const logBody = root.querySelector('#gtLogBody');
+  const logEmpty = root.querySelector('#gtLogEmpty');
+  const logCountEl = root.querySelector('#gtLogCount');
+  const statCrm = root.querySelector('#gtStatCrm');
+  const statDisc = root.querySelector('#gtStatDisc');
+  const statNew = root.querySelector('#gtStatNew');
+  const statTotal = root.querySelector('#gtStatTotal');
+  const simDateEl = root.querySelector('#gtSimDate');
+  const statusText = root.querySelector('#gtStatusText');
+  const pulseDot = root.querySelector('#gtPulse');
+  const runBtn = root.querySelector('#gtRunBtn');
+  const autoToggle = root.querySelector('#gtAutoToggle');
+  const scheduleToggle = root.querySelector('#gtScheduleToggle');
+  const scheduleNextEl = root.querySelector('#gtScheduleNext');
+  const previewBtn = root.querySelector('#gtPreviewBtn');
+  const selectAllLog = root.querySelector('#gtSelectAllLog');
+  const selectedCountEl = root.querySelector('#gtSelectedCount');
+  const selectCrmBtn = root.querySelector('#gtSelectCrmBtn');
+  const selectDiscBtn = root.querySelector('#gtSelectDiscBtn');
+  const generateBtn = root.querySelector('#gtGenerateBtn');
+  const posterArea = root.querySelector('#gtPosterArea');
+
+  function fmtNum(n) { return Math.round(n).toLocaleString('en-US'); }
+  function fmtDate(d) { return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }); }
+  function isInBand(c) { return c.followers >= c.band && c.followers < c.threshold; }
+
+  function buildRow(c) {
+    const isCrm = c.type === 'CRM';
+    const tr = document.createElement('tr');
+    tr.className = 'gt-row';
+    tr.id = c.id;
+    tr.innerHTML = `
+      <td>
+        <div class="gt-creator-name">${c.name}</div>
+        <div class="gt-creator-niche">${c.niche}</div>
+      </td>
+      ${isCrm ? `<td class="gt-mono">${c.manager}</td><td class="gt-mono"><span class="gt-uid" title="${c.uid}">${c.uid}</span></td>` : ''}
+      <td class="gt-followers">${fmtNum(c.followers)}</td>
+    `;
+    return tr;
+  }
+
+  function renderInitial() {
+    crmCreators.filter(isInBand).forEach(c => {
+      const tr = buildRow(c);
+      crmBody.appendChild(tr);
+      rowRegistry[c.id] = tr;
+    });
+    discCreators.filter(isInBand).forEach(c => {
+      const tr = buildRow(c);
+      discBody.appendChild(tr);
+      rowRegistry[c.id] = tr;
+    });
+    statCrm.textContent = crmCreators.length;
+    statDisc.textContent = discCreators.length;
+    updateEmptyStates();
+    seedLog();
+  }
+
+  function updateEmptyStates() {
+    crmEmpty.style.display = crmBody.children.length ? 'none' : 'block';
+    discEmpty.style.display = discBody.children.length ? 'none' : 'block';
+  }
+
+  function resort(tbody, list) {
+    list
+      .filter(c => rowRegistry[c.id])
+      .sort((a, b) => (a.threshold - a.followers) - (b.threshold - b.followers))
+      .forEach(c => tbody.appendChild(rowRegistry[c.id]));
+  }
+
+  function makeLogRow(c) {
+    const tr = document.createElement('tr');
+    tr.className = 'gt-log-row';
+    tr.innerHTML = `
+      <td><input type="checkbox" class="gt-log-check" data-log-id="${c.id}" /></td>
+      <td><span class="gt-badge ${c.type === 'CRM' ? 'pink' : 'teal'}">${c.type === 'CRM' ? 'CRM · 20K' : 'Discovery · 200K'}</span></td>
+      <td><div class="gt-creator-name">${c.name}</div><div class="gt-creator-niche">${c.niche}</div></td>
+      <td class="gt-mono">${c.manager || '—'}</td>
+      <td class="gt-followers">${fmtNum(c.followers)}</td>
+      <td class="gt-mono">${fmtDate(c.crossedDate)}</td>
+    `;
+    return tr;
+  }
+
+  function refreshLogCount() {
+    logCountEl.textContent = logBody.children.length + ' ' + (logBody.children.length === 1 ? 'entry' : 'entries');
+  }
+
+  function updateSelectedCount() {
+    selectedCountEl.textContent = selectedLogIds.size + ' selected';
+    generateBtn.disabled = selectedLogIds.size === 0;
+  }
+
+  function syncSelectAllCheckbox() {
+    const boxes = logBody.querySelectorAll('.gt-log-check');
+    selectAllLog.checked = boxes.length > 0 && Array.from(boxes).every(cb => cb.checked);
+  }
+
+  function seedLog() {
+    const sorted = seedLogEntries.slice().sort((a, b) => b.crossedDate - a.crossedDate);
+    sorted.forEach(c => {
+      logEntries.push(c);
+      logBody.appendChild(makeLogRow(c));
+    });
+    if (logBody.children.length) logEmpty.style.display = 'none';
+    refreshLogCount();
+    totalMilestones = seedLogEntries.length;
+    statTotal.textContent = totalMilestones;
+  }
+
+  function prependLogRow(c) {
+    logEmpty.style.display = 'none';
+    logEntries.unshift(c);
+    const tr = makeLogRow(c);
+    tr.classList.add('entering');
+    logBody.insertBefore(tr, logBody.firstChild);
+    requestAnimationFrame(() => requestAnimationFrame(() => tr.classList.remove('entering')));
+    refreshLogCount();
+  }
+
+  function growth(c, days) {
+    const range = c.type === 'CRM' ? MOMENTUM_RANGE[c.momentum] : DISC_MOMENTUM_RANGE[c.momentum];
+    let total = 0;
+    for (let d = 0; d < days; d++) total += range[0] + Math.random() * (range[1] - range[0]);
+    return Math.round(total);
+  }
+
+  function animateCountUp(trEl, fromVal, toVal, duration) {
+    const cell = trEl.querySelector('.gt-followers');
+    const start = performance.now();
+    function tick(now) {
+      const t = Math.min(1, (now - start) / duration);
+      const eased = 1 - Math.pow(1 - t, 3);
+      cell.textContent = fmtNum(fromVal + (toVal - fromVal) * eased);
+      if (t < 1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+
+  function runScan() {
+    if (scanning) return;
+    scanning = true;
+    runBtn.disabled = true;
+    runBtn.textContent = 'Scanning UIDs…';
+    pulseDot.classList.add('scanning');
+    statusText.textContent = 'Scanning tracked UIDs…';
+
+    setTimeout(() => {
+      const days = CADENCE_DAYS[cadence];
+      simDate = new Date(simDate.getTime() + days * 86400000);
+      simDateEl.textContent = fmtDate(simDate);
+
+      const animDuration = 650;
+      const crossedList = [];
+      const enteredBand = [];
+
+      [...crmCreators, ...discCreators].forEach(c => {
+        const wasInBand = isInBand(c);
+        const from = c.followers;
+        const to = from + growth(c, days);
+        c.followers = to;
+
+        if (to >= c.threshold) {
+          c.crossedDate = new Date(simDate.getTime());
+          crossedList.push(c);
+        } else if (isInBand(c)) {
+          if (wasInBand) {
+            const trEl = rowRegistry[c.id];
+            if (trEl) animateCountUp(trEl, from, to, animDuration);
+          } else {
+            enteredBand.push(c);
+          }
+        }
+      });
+
+      enteredBand.forEach(c => {
+        const tr = buildRow(c);
+        tr.classList.add('entering-watch');
+        const tbody = c.type === 'CRM' ? crmBody : discBody;
+        tbody.appendChild(tr);
+        rowRegistry[c.id] = tr;
+        requestAnimationFrame(() => requestAnimationFrame(() => tr.classList.remove('entering-watch')));
+      });
+
+      resort(crmBody, crmCreators);
+      resort(discBody, discCreators);
+      updateEmptyStates();
+
+      setTimeout(() => {
+        crossedList.forEach(c => {
+          const trEl = rowRegistry[c.id];
+          if (trEl) trEl.classList.add('crossing');
+        });
+
+        setTimeout(() => {
+          crossedList.forEach(c => {
+            const trEl = rowRegistry[c.id];
+            if (trEl) {
+              trEl.classList.add('leaving');
+              setTimeout(() => trEl.remove(), 380);
+              delete rowRegistry[c.id];
+            }
+            prependLogRow(c);
+            const arr = c.type === 'CRM' ? crmCreators : discCreators;
+            const idx = arr.findIndex(x => x.id === c.id);
+            if (idx > -1) arr.splice(idx, 1);
+          });
+          updateEmptyStates();
+
+          setTimeout(() => {
+            statCrm.textContent = crmCreators.length;
+            statDisc.textContent = discCreators.length;
+            statNew.textContent = crossedList.length;
+            totalMilestones += crossedList.length;
+            statTotal.textContent = totalMilestones;
+            statusText.textContent = 'Idle — last scan ' + fmtDate(simDate) + ' (' + cadence + ')' + (crossedList.length ? ', ' + crossedList.length + ' new ' + (crossedList.length === 1 ? 'milestone' : 'milestones') : '');
+            pulseDot.classList.remove('scanning');
+            runBtn.disabled = false;
+            runBtn.textContent = 'Run scan';
+            scanning = false;
+            if (autoMode) {
+              autoTimer = setTimeout(() => { autoTimer = null; runScan(); }, 1500);
+            }
+          }, 420);
+        }, 500);
+      }, animDuration + 50);
+    }, 700);
+  }
+
+  root.querySelectorAll('.gt-cadence-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      root.querySelectorAll('.gt-cadence-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      cadence = btn.dataset.cadence;
+    });
+  });
+
+  runBtn.addEventListener('click', runScan);
+
+  autoToggle.addEventListener('change', () => {
+    autoMode = autoToggle.checked;
+    if (autoMode) {
+      if (!scanning && !autoTimer) runScan();
+    } else if (autoTimer) {
+      clearTimeout(autoTimer);
+      autoTimer = null;
+    }
+  });
+
+  let scheduledMode = false;
+  let lastAutoRunDateStr = null;
+
+  function fmtDateTime(d) {
+    return d.toLocaleString('en-US', { month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit' });
+  }
+
+  function computeNextScheduled() {
+    const now = new Date();
+    const ranToday = lastAutoRunDateStr === now.toDateString();
+    const next = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 10, 0, 0, 0);
+    if (now.getTime() >= next.getTime() || ranToday) next.setDate(next.getDate() + 1);
+    return next;
+  }
+
+  function refreshScheduleLabel() {
+    scheduleNextEl.textContent = scheduledMode ? 'Next run: ' + fmtDateTime(computeNextScheduled()) : 'Off';
+  }
+
+  function checkSchedule() {
+    if (!scheduledMode) return;
+    const now = new Date();
+    if (now.getHours() === 10 && lastAutoRunDateStr !== now.toDateString()) {
+      lastAutoRunDateStr = now.toDateString();
+      if (!scanning) runScan();
+    }
+    refreshScheduleLabel();
+  }
+
+  setInterval(checkSchedule, 30000);
+
+  scheduleToggle.addEventListener('change', () => {
+    scheduledMode = scheduleToggle.checked;
+    refreshScheduleLabel();
+  });
+
+  previewBtn.addEventListener('click', () => {
+    if (!scanning) runScan();
+  });
+
+  function initials(name) {
+    return name.split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0].toUpperCase()).join('');
+  }
+
+  function avatarColor(name) {
+    let hash = 0;
+    for (let i = 0; i < name.length; i++) hash = name.charCodeAt(i) + ((hash << 5) - hash);
+    return 'hsl(' + (Math.abs(hash) % 360) + ', 62%, 46%)';
+  }
+
+  function creatorLink(c) {
+    return c.type === 'CRM' ? 'https://space.bilibili.com/' + c.uid : 'https://youtube.com/' + c.handle;
+  }
+
+  function buildPoster(type, entries) {
+    const isCrm = type === 'CRM';
+    const threshold = isCrm ? '20K' : '200K';
+    const wrap = document.createElement('div');
+    wrap.className = 'gt-poster ' + (isCrm ? 'pink' : 'teal');
+    wrap.innerHTML = `
+      <div class="gt-poster-title">🎉 Congratulations to these creators on achieving a ${threshold} milestone on Bilibili!</div>
+      <div class="gt-poster-sub">${entries.length} ${isCrm ? 'CRM' : 'discovery'} ${entries.length === 1 ? 'creator' : 'creators'} · ${fmtDate(new Date())}</div>
+      <div class="gt-poster-grid"></div>
+      <div class="gt-poster-actions"><button class="gt-preview-btn gt-download-btn">Download PNG</button></div>
+    `;
+    const grid = wrap.querySelector('.gt-poster-grid');
+    entries.forEach(c => {
+      const card = document.createElement('div');
+      card.className = 'gt-poster-card';
+      card.innerHTML = `
+        <div class="gt-avatar" style="background:${avatarColor(c.name)}">${initials(c.name)}</div>
+        <div class="gt-poster-name">${c.name}</div>
+        <div class="gt-poster-followers">${fmtNum(c.followers)} followers</div>
+        <a class="gt-poster-link" href="${creatorLink(c)}" target="_blank" rel="noopener">View account ↗</a>
+      `;
+      grid.appendChild(card);
+    });
+    wrap.querySelector('.gt-download-btn').addEventListener('click', () => downloadPoster(wrap, type));
+    return wrap;
+  }
+
+  function downloadPoster(posterEl, type) {
+    if (typeof html2canvas === 'undefined') {
+      alert('The image-export library didn\'t load — you can still right-click the poster and "Save image as" from the browser.');
+      return;
+    }
+    const actions = posterEl.querySelector('.gt-poster-actions');
+    actions.style.visibility = 'hidden';
+    html2canvas(posterEl, { backgroundColor: '#ffffff', scale: 2 }).then(canvas => {
+      actions.style.visibility = 'visible';
+      const link = document.createElement('a');
+      link.download = 'milestone-poster-' + type.toLowerCase() + '-' + fmtDate(new Date()).replace(/[, ]+/g, '-') + '.png';
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+    }).catch(() => { actions.style.visibility = 'visible'; });
+  }
+
+  logBody.addEventListener('change', (e) => {
+    if (!e.target.classList.contains('gt-log-check')) return;
+    const id = e.target.dataset.logId;
+    if (e.target.checked) selectedLogIds.add(id); else selectedLogIds.delete(id);
+    updateSelectedCount();
+    syncSelectAllCheckbox();
+  });
+
+  selectAllLog.addEventListener('change', () => {
+    const checked = selectAllLog.checked;
+    logBody.querySelectorAll('.gt-log-check').forEach(cb => {
+      cb.checked = checked;
+      if (checked) selectedLogIds.add(cb.dataset.logId); else selectedLogIds.delete(cb.dataset.logId);
+    });
+    updateSelectedCount();
+  });
+
+  function selectByType(type) {
+    selectedLogIds.clear();
+    logBody.querySelectorAll('.gt-log-check').forEach(cb => {
+      const entry = logEntries.find(e => e.id === cb.dataset.logId);
+      const match = !!entry && entry.type === type;
+      cb.checked = match;
+      if (match) selectedLogIds.add(cb.dataset.logId);
+    });
+    updateSelectedCount();
+    syncSelectAllCheckbox();
+  }
+
+  selectCrmBtn.addEventListener('click', () => selectByType('CRM'));
+  selectDiscBtn.addEventListener('click', () => selectByType('Discovery'));
+
+  generateBtn.addEventListener('click', () => {
+    const selected = logEntries.filter(c => selectedLogIds.has(c.id));
+    posterArea.innerHTML = '';
+    const crmSelected = selected.filter(c => c.type === 'CRM');
+    const discSelected = selected.filter(c => c.type === 'Discovery');
+    if (crmSelected.length) posterArea.appendChild(buildPoster('CRM', crmSelected));
+    if (discSelected.length) posterArea.appendChild(buildPoster('Discovery', discSelected));
+  });
+
+  refreshScheduleLabel();
+  renderInitial();
+})();
+</script>
